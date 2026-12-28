@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Minus, Plus, Ruler, ShoppingBag, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/Social";
@@ -32,6 +33,30 @@ export function ProductPurchase({ product }: { product: Product }) {
   const [nudge, setNudge] = useState(false);
   const [guide, setGuide] = useState(false);
   const [added, setAdded] = useState(false);
+  const [showBar, setShowBar] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const actions = useRef<HTMLDivElement>(null);
+  const sizes = useRef<HTMLFieldSetElement>(null);
+
+  useEffect(() => {
+    const el = actions.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      setMounted(true);
+      setShowBar(!entry.isIntersecting);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (showBar) root.dataset.stickyCta = "";
+    else delete root.dataset.stickyCta;
+    return () => {
+      delete root.dataset.stickyCta;
+    };
+  }, [showBar]);
 
   const item = () => ({
     productId: product.id,
@@ -46,6 +71,9 @@ export function ProductPurchase({ product }: { product: Product }) {
 
   const needSize = () => {
     if (size) return false;
+    if (sizes.current && sizes.current.getBoundingClientRect().top > window.innerHeight - 120) {
+      sizes.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     setNudge(true);
     setTimeout(() => setNudge(false), 700);
     return true;
@@ -97,7 +125,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         </fieldset>
       )}
 
-      <fieldset>
+      <fieldset ref={sizes}>
         <div className="flex items-center justify-between">
           <legend className="font-display font-semibold text-ink">
             Size: <span className="text-cherry">{size || "pick one"}</span>
@@ -147,7 +175,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-[1.4fr_1fr]">
+      <div ref={actions} className="grid gap-3 sm:grid-cols-[1.4fr_1fr]">
         <button
           type="button"
           onClick={() => !needSize() && openEnquiry([item()])}
@@ -180,6 +208,44 @@ export function ProductPurchase({ product }: { product: Product }) {
         </button>
       </div>
 
+      {mounted && createPortal(
+      <AnimatePresence>
+        {showBar && (
+          <motion.div
+            initial={{ y: "110%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "110%" }}
+            transition={{ type: "spring", stiffness: 380, damping: 34 }}
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-cherry/10 bg-ivory-50/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-12px_rgba(129,45,64,.25)] backdrop-blur sm:hidden"
+          >
+            <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs text-ink/60">{size ? `Size ${size} · ${color}` : "Pick a size"}</p>
+                <p className="font-display text-xl leading-tight font-bold text-cherry">{formatPrice(product.price * qty)}</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Add to bag"
+                onClick={(e) => {
+                  if (needSize()) return;
+                  add(item());
+                  burst(e.clientX, e.clientY, 20);
+                }}
+                className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-cherry bg-white text-cherry"
+              >
+                <ShoppingBag className="size-5" />
+              </button>
+              <button type="button" onClick={() => !needSize() && openEnquiry([item()])} className="btn-whatsapp shrink-0 px-5 py-3">
+                <WhatsAppIcon className="size-5" /> Enquire
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>,
+      document.body,
+      )}
+
+      {mounted && createPortal(
       <AnimatePresence>
         {guide && (
           <div className="fixed inset-0 z-[80] grid place-items-center p-4" role="dialog" aria-modal="true" aria-label="Size guide">
@@ -220,7 +286,9 @@ export function ProductPurchase({ product }: { product: Product }) {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body,
+      )}
     </div>
   );
 }

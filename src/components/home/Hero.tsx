@@ -94,8 +94,8 @@ export function Hero({ picks }: { picks: Product[] }) {
             order in one tap on WhatsApp.
           </p>
 
-          <div className="rise mt-8 flex flex-wrap gap-4" style={{ animationDelay: "780ms" }}>
-            <Link href="/products" className="btn-primary group px-8 py-4 text-lg">
+          <div className="rise mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap" style={{ animationDelay: "780ms" }}>
+            <Link href="/products" className="btn-primary group px-8 py-4 text-lg max-sm:w-full">
               Shop the collection
               <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -103,7 +103,7 @@ export function Hero({ picks }: { picks: Product[] }) {
               href={waLink(store.whatsapp, "Hi Tumbi! I'd like to see your latest collection 😊")}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost px-7 py-4 text-lg"
+              className="btn-ghost px-7 py-4 text-lg max-sm:w-full"
             >
               <WhatsAppIcon className="size-5 text-[#25D366]" /> Chat to order
             </a>

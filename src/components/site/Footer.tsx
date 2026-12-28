@@ -44,8 +44,8 @@ export function Footer({ settings }: { settings: Settings }) {
             </a>
           </div>
 
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
+          <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+            <div className="col-span-2 sm:col-span-1">
               <Logo variant="reverse" className="h-14 w-auto" />
               <p className="mt-4 max-w-xs text-ivory/75">
                 {settings.tagline}. Soft fabrics, happy colours and little details made for big adventures.
@@ -70,10 +70,10 @@ export function Footer({ settings }: { settings: Settings }) {
 
             <div>
               <h3 className="font-display text-lg font-semibold text-blush">Shop</h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-0.5">
                 {CATEGORIES.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/products?category=${c.slug}`} className="text-ivory/80 transition hover:pl-1 hover:text-white">
+                    <Link href={`/products?category=${c.slug}`} className="inline-block py-1.5 text-ivory/80 transition hover:pl-1 hover:text-white">
                       {c.name}
                     </Link>
                   </li>
@@ -83,7 +83,7 @@ export function Footer({ settings }: { settings: Settings }) {
 
             <div>
               <h3 className="font-display text-lg font-semibold text-blush">Tumbi</h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-0.5">
                 {[
                   ["/about", "Our story"],
                   ["/products", "All products"],
@@ -91,7 +91,7 @@ export function Footer({ settings }: { settings: Settings }) {
                   ["/contact", "Contact us"],
                 ].map(([href, label]) => (
                   <li key={href}>
-                    <Link href={href} className="text-ivory/80 transition hover:pl-1 hover:text-white">
+                    <Link href={href} className="inline-block py-1.5 text-ivory/80 transition hover:pl-1 hover:text-white">
                       {label}
                     </Link>
                   </li>
@@ -99,7 +99,7 @@ export function Footer({ settings }: { settings: Settings }) {
               </ul>
             </div>
 
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <h3 className="font-display text-lg font-semibold text-blush">Say hi</h3>
               <ul className="mt-4 space-y-3 text-ivory/80">
                 <li className="flex gap-3">

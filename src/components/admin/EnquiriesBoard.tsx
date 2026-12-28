@@ -37,14 +37,14 @@ export function EnquiriesBoard({ enquiries: initial }: { enquiries: Enquiry[] })
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {[{ value: "all" as const, label: "All" }, ...ENQUIRY_STATUSES].map((s) => (
           <button
             key={s.value}
             type="button"
             onClick={() => setFilter(s.value)}
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-semibold transition",
+              "shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition",
               filter === s.value ? "bg-cherry text-ivory" : "bg-white text-ink/70 hover:bg-blush-100",
             )}
           >
@@ -68,7 +68,7 @@ export function EnquiriesBoard({ enquiries: initial }: { enquiries: Enquiry[] })
             const reply = `Hi ${e.name.split(" ")[0]}! 👋 Thank you for your Tumbi enquiry ${e.ref}. `;
             return (
               <li key={e.id} className="overflow-hidden rounded-[1.75rem] bg-white shadow-card">
-                <button type="button" onClick={() => setOpen(isOpen ? null : e.id)} aria-expanded={isOpen} className="flex w-full items-center gap-4 px-5 py-4 text-left">
+                <button type="button" onClick={() => setOpen(isOpen ? null : e.id)} aria-expanded={isOpen} className="flex w-full items-center gap-3 px-4 py-4 text-left sm:gap-4 sm:px-5">
                   <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blush-100 font-display text-lg font-bold text-cherry">
                     {e.name.charAt(0).toUpperCase()}
                   </span>
@@ -87,7 +87,7 @@ export function EnquiriesBoard({ enquiries: initial }: { enquiries: Enquiry[] })
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
-                      <div className="grid gap-6 border-t-2 border-dashed border-ivory-200 px-5 py-5 lg:grid-cols-[1.3fr_1fr]">
+                      <div className="grid gap-6 border-t-2 border-dashed border-ivory-200 px-4 py-5 sm:px-5 lg:grid-cols-[1.3fr_1fr]">
                         <ul className="space-y-2">
                           {e.items.map((it) => (
                             <li key={`${it.productId}${it.size}${it.color}`} className="flex items-center gap-3 rounded-2xl bg-ivory-100 p-2.5">

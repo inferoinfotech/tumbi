@@ -173,7 +173,7 @@ export function EnquiryModal() {
                       </motion.p>
                     )}
                   </AnimatePresence>
-                  <button type="submit" disabled={pending} className="btn-whatsapp w-full py-4 text-lg">
+                  <button type="submit" disabled={pending} className="btn-whatsapp w-full py-4 text-base sm:text-lg">
                     {pending ? <LoaderCircle className="size-5 animate-spin" /> : <WhatsAppIcon className="size-6" />}
                     {pending ? "Preparing your message…" : "Send enquiry on WhatsApp"}
                   </button>

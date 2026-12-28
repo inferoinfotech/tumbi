@@ -58,16 +58,16 @@ export function PromoTiles({ products }: { products: Product[] }) {
           <Reveal key={t.href} variant={i === 0 ? "left" : "right"} delay={i * 0.1} className={`${t.className} group relative overflow-hidden rounded-[2.5rem] ${i === 0 ? "lg:col-span-2 lg:row-span-2" : "lg:col-span-2"}`}>
             <Link href={t.href} className={`relative flex h-full min-h-[240px] flex-col justify-between p-7 sm:p-9 ${i === 0 ? "lg:min-h-[520px]" : ""} ${t.text}`}>
               {t.deco}
-              <div className="relative z-10 max-w-[58%]">
+              <div className="relative z-10 max-w-[60%] sm:max-w-[58%]">
                 <p className="font-hand text-2xl opacity-90">{t.kicker}</p>
-                <h3 className={`mt-1 leading-[1.02] font-bold ${i === 0 ? "text-4xl sm:text-6xl" : "text-3xl sm:text-4xl"}`}>{t.title}</h3>
+                <h3 className={`mt-1 leading-[1.02] font-bold ${i === 0 ? "text-[1.7rem] sm:text-6xl" : "text-[1.7rem] sm:text-4xl"}`}>{t.title}</h3>
               </div>
               <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white/90 px-5 py-2.5 font-display font-semibold text-cherry transition group-hover:gap-3 group-hover:bg-white">
                 {t.cta} <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" />
               </span>
               {t.image && (
                 <span
-                  className={`absolute -right-4 bottom-0 block aspect-[4/5] origin-bottom transition duration-700 ease-out group-hover:-rotate-3 group-hover:scale-105 ${i === 0 ? "w-[62%] sm:w-[52%]" : "w-[44%] sm:w-[36%]"}`}
+                  className={`absolute -right-4 bottom-0 block aspect-[4/5] origin-bottom transition duration-700 ease-out group-hover:-rotate-3 group-hover:scale-105 ${i === 0 ? "w-[44%] sm:w-[52%]" : "w-[40%] sm:w-[36%]"}`}
                 >
                   <span className="absolute inset-0 overflow-hidden rounded-t-[3rem] shadow-2xl">
                     <ProductImage src={t.image} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />

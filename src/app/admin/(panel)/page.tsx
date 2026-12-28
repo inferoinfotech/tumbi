@@ -49,15 +49,15 @@ async function DashboardBody() {
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {stats.map(({ label, value, sub, Icon, tone, href }) => (
-          <Link key={label} href={href} className="group rounded-[2rem] bg-white p-6 shadow-card transition hover:-translate-y-1">
-            <span className={cn("grid size-12 place-items-center rounded-2xl transition-transform group-hover:rotate-12", tone)}>
-              <Icon className="size-6" />
+          <Link key={label} href={href} className="group rounded-[1.75rem] bg-white p-4 shadow-card transition hover:-translate-y-1 sm:rounded-[2rem] sm:p-6">
+            <span className={cn("grid size-10 place-items-center rounded-2xl transition-transform group-hover:rotate-12 sm:size-12", tone)}>
+              <Icon className="size-5 sm:size-6" />
             </span>
-            <p className="mt-4 font-display text-3xl font-bold text-ink">{value}</p>
-            <p className="font-semibold text-ink/70">{label}</p>
-            <p className="text-sm text-ink/50">{sub}</p>
+            <p className="mt-3 font-display text-2xl font-bold text-ink sm:mt-4 sm:text-3xl">{value}</p>
+            <p className="text-sm leading-snug font-semibold text-ink/70 sm:text-base">{label}</p>
+            <p className="text-xs text-ink/50 sm:text-sm">{sub}</p>
           </Link>
         ))}
       </div>

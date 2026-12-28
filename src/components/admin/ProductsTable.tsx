@@ -47,6 +47,8 @@ function Toggle({ on, onClick, label, disabled }: { on: boolean; onClick: () => 
 
 type Flag = "inStock" | "featured" | "bestseller";
 
+const FLAG_LABELS: Record<Flag, string> = { inStock: "In stock", featured: "Featured", bestseller: "Bestseller" };
+
 export function ProductsTable({ products: initial }: { products: Product[] }) {
   const [products, flip] = useOptimistic(initial, (list, p: { id: string; flag: Flag }) =>
     list.map((x) => (x.id === p.id ? { ...x, [p.flag]: !x[p.flag] } : x)),
@@ -85,7 +87,56 @@ export function ProductsTable({ products: initial }: { products: Product[] }) {
       {list.length === 0 ? (
         <Empty title="No products found" text="Try a different search, or add a new product." />
       ) : (
-        <div className="overflow-x-auto rounded-[2rem] bg-white shadow-card">
+        <>
+        <ul className="space-y-3 md:hidden">
+          {list.map((p) => (
+            <li key={p.id} className="rounded-[1.75rem] bg-white p-4 shadow-card">
+              <div className="flex items-start gap-3">
+                <Link href={`/admin/products/${p.id}`} className="relative aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-2xl bg-blush-100">
+                  <ProductImage src={p.images[0]} alt="" fill sizes="64px" className="object-cover" />
+                </Link>
+                <div className="min-w-0 flex-1">
+                  <Link href={`/admin/products/${p.id}`} className="block font-semibold leading-snug text-ink">{p.name}</Link>
+                  <span className="text-xs text-ink/50">{categoryName(p.category)} · {p.sizes.length} sizes</span>
+                  <p className="mt-1 flex items-baseline gap-2">
+                    <span className="font-display font-bold text-cherry">{formatPrice(p.price)}</span>
+                    {p.mrp && <span className="text-xs text-ink/40 line-through">{formatPrice(p.mrp)}</span>}
+                  </p>
+                </div>
+                <div className="-mt-1 -mr-1 flex">
+                  <Link href={`/admin/products/${p.id}`} aria-label="Edit" className="grid size-10 place-items-center rounded-full text-ink/60 hover:bg-ivory hover:text-cherry">
+                    <Pencil className="size-4" />
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Delete"
+                    disabled={pending}
+                    onClick={() => {
+                      if (confirm(`Delete "${p.name}"? This cannot be undone.`)) start(() => deleteProduct(p.id));
+                    }}
+                    className="grid size-10 place-items-center rounded-full text-ink/60 hover:bg-cherry-50 hover:text-cherry"
+                  >
+                    <Trash2 className="size-4" />
+                  </button>
+                </div>
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-ivory-200 pt-3">
+                {(["inStock", "featured", "bestseller"] as Flag[]).map((f) => (
+                  <div key={f} className="flex flex-col items-center gap-1.5">
+                    <span className="text-[11px] font-semibold tracking-wide text-ink/50 uppercase">{FLAG_LABELS[f]}</span>
+                    <Toggle on={p[f]} disabled={pending} label={`${f} for ${p.name}`} onClick={() =>
+                        start(async () => {
+                          flip({ id: p.id, flag: f });
+                          await toggleProductFlag(p.id, f);
+                        })
+                      } />
+                  </div>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="overflow-x-auto rounded-[2rem] bg-white shadow-card max-md:hidden">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="border-b-2 border-ivory-200 text-xs tracking-wider text-ink/50 uppercase">
               <tr>
@@ -151,6 +202,7 @@ export function ProductsTable({ products: initial }: { products: Product[] }) {
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

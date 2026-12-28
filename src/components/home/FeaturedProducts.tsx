@@ -27,7 +27,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Product collections" className="mx-auto flex w-fit flex-wrap justify-center gap-2 rounded-full bg-white p-1.5 shadow-card">
+      <div role="tablist" aria-label="Product collections" className="mx-auto flex w-fit max-w-full justify-center gap-1 rounded-full bg-white p-1.5 shadow-card sm:gap-2">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -36,7 +36,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
             className={cn(
-              "relative rounded-full px-5 py-2.5 font-display font-semibold transition-colors",
+              "relative rounded-full px-3 py-2.5 text-sm font-display font-semibold whitespace-nowrap transition-colors sm:px-5 sm:text-base",
               tab === t.id ? "text-ivory" : "text-ink/70 hover:text-cherry",
             )}
           >

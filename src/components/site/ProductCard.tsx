@@ -100,13 +100,14 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
         )}
 
         {product.inStock && (
-          <div className="absolute inset-x-3 bottom-3 flex translate-y-[130%] gap-2 transition-transform duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 max-sm:hidden">
+          <div className="absolute right-2.5 bottom-2.5 flex gap-2 transition-transform duration-300 ease-out sm:inset-x-3 sm:bottom-3 sm:translate-y-[130%] sm:group-focus-within:translate-y-0 sm:group-hover:translate-y-0 pointer-coarse:translate-y-0">
             <button
               type="button"
+              aria-label={`Enquire about ${product.name} on WhatsApp`}
               onClick={() => openEnquiry([item()])}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#25D366] py-2.5 font-display text-sm font-semibold text-white shadow-lg transition hover:bg-[#1fb457]"
+              className="flex size-11 items-center justify-center gap-1.5 rounded-full bg-[#25D366] font-display text-sm font-semibold text-white shadow-lg transition hover:bg-[#1fb457] sm:size-auto sm:flex-1 sm:py-2.5"
             >
-              <WhatsAppIcon className="size-4" /> Quick enquire
+              <WhatsAppIcon className="size-5 sm:size-4" /> <span className="max-sm:hidden">Quick enquire</span>
             </button>
             <button
               type="button"

@@ -23,7 +23,7 @@ export function WhatsAppFab() {
   };
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 flex items-end gap-3 sm:right-6 sm:bottom-6">
+    <div className="fixed right-4 bottom-4 z-50 flex items-end gap-3 transition-[bottom] duration-300 sm:right-6 sm:bottom-6 in-data-sticky-cta:max-sm:bottom-24">
       <AnimatePresence>
         {bubble && (
           <motion.div
@@ -31,9 +31,9 @@ export function WhatsAppFab() {
             animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, scale: 0.6, x: 20 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            className="relative mb-2 max-w-[220px] origin-bottom-right rounded-3xl rounded-br-md bg-white p-4 pr-8 text-sm shadow-soft"
+            className="relative mb-2 max-w-[220px] origin-bottom-right rounded-3xl rounded-br-md bg-white p-4 pr-9 text-sm shadow-soft"
           >
-            <button type="button" onClick={dismiss} aria-label="Dismiss" className="absolute top-2 right-2 text-ink/40 hover:text-cherry">
+            <button type="button" onClick={dismiss} aria-label="Dismiss" className="absolute top-1 right-1 grid size-8 place-items-center rounded-full text-ink/40 hover:text-cherry">
               <X className="size-4" />
             </button>
             <p className="font-display font-semibold text-cherry">Hi there! 👋</p>
